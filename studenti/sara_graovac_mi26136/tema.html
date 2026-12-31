@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O komandi | find</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">fi<span>nd</span></a>
+
+            <ul>
+                <li><a href="index.html">Početna</a></li>
+                <li><a href="tema.html">O komandi</a></li>
+                <li><a href="primeri.html">Primeri</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+
+    <p class="subtitle">DOCUMENTATION / INTRODUCTION</p>
+
+    <h1>Upoznaj komandu <span>find</span>.</h1>
+
+    <p class="description">
+        Moćan alat komandne linije koji omogućava pronalaženje
+        fajlova i direktorijuma na osnovu različitih kriterijuma.
+    </p>
+
+</section>
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-number">01 / OSNOVE</span>
+        <h2>Šta je find?</h2>
+    </div>
+
+    <p>
+        <strong>find</strong> je Unix/Linux komanda koja služi za
+        pretraživanje fajlova i direktorijuma unutar zadate lokacije.
+        Pretraga se može vršiti na osnovu imena, tipa fajla, veličine,
+        datuma poslednje izmene i drugih kriterijuma.
+    </p>
+
+    <p>
+        Za razliku od običnog pregledanja sadržaja direktorijuma,
+        komanda find omogućava automatsko pronalaženje sadržaja
+        kroz čitavu hijerarhiju direktorijuma.
+    </p>
+
+    <div class="info-box">
+        <strong>Gde se koristi?</strong>
+        <p>
+            Najčešće se koristi u terminalu za pronalaženje
+            dokumenata, programskih fajlova, direktorijuma i
+            drugih podataka na računaru.
+        </p>
+    </div>
+
+</section>
+
+    <section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-number">02 / SYNTAX</span>
+        <h2>Osnovna sintaksa</h2>
+    </div>
+
+    <p>
+        Komanda find ima jednostavnu strukturu. Navodi se početna
+        lokacija pretrage, zatim kriterijumi na osnovu kojih se
+        traže odgovarajući fajlovi ili direktorijumi.
+    </p>
+
+    <div class="syntax-box">
+        <p class="syntax-label">GENERAL SYNTAX</p>
+
+        <pre><code>find [putanja] [uslovi] [akcija]</code></pre>
+    </div>
+
+    <div class="syntax-details">
+
+        <div class="syntax-item">
+            <code>[putanja]</code>
+            <p>Direktorijum od kojeg počinje pretraga.</p>
+        </div>
+
+        <div class="syntax-item">
+            <code>[uslovi]</code>
+            <p>Kriterijumi koje fajl ili direktorijum mora da ispuni.</p>
+        </div>
+
+        <div class="syntax-item">
+            <code>[akcija]</code>
+            <p>Radnja koja se izvršava nad pronađenim rezultatima.</p>
+        </div>
+
+    </div>
+
+    <div class="info-box">
+        <strong>Primer osnovne upotrebe</strong>
+        <pre><code>find . -name "*.txt"</code></pre>
+        <p>
+            Pretražuje trenutni direktorijum i sve njegove
+            poddirektorijume za fajlovima čije se ime završava
+            nastavkom .txt.
+        </p>
+    </div>
+
+</section>
+
+    <section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-number">03 / OPTIONS</span>
+        <h2>Najvažnije opcije</h2>
+    </div>
+
+    <p>
+        Komanda find podržava veliki broj opcija koje omogućavaju
+        preciznije definisanje kriterijuma pretrage. U nastavku
+        su predstavljene najčešće korišćene opcije.
+    </p>
+
+    <div class="table-wrapper">
+        <table class="options-table">
+
+            <thead>
+                <tr>
+                    <th>Opcija</th>
+                    <th>Opis</th>
+                    <th>Primer</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr id="name">
+                    <td><code>-name</code></td>
+                    <td>Pretraga prema imenu, uz razlikovanje velikih i malih slova.</td>
+                    <td><code>find . -name "*.txt"</code></td>
+                </tr>
+
+                <tr>
+                    <td><code>-iname</code></td>
+                    <td>Pretraga prema imenu bez razlikovanja velikih i malih slova.</td>
+                    <td><code>find . -iname "*.PDF"</code></td>
+                </tr>
+
+                <tr id="type">
+                    <td><code>-type f</code></td>
+                    <td>Pronalazi isključivo obične fajlove.</td>
+                    <td><code>find . -type f</code></td>
+                </tr>
+
+                <tr>
+                    <td><code>-type d</code></td>
+                    <td>Pronalazi isključivo direktorijume.</td>
+                    <td><code>find . -type d</code></td>
+                </tr>
+
+                <tr id = "napredna">
+                    <td><code>-maxdepth</code></td>
+                    <td>Ograničava maksimalnu dubinu pretrage (GNU find).</td>
+                    <td><code>find . -maxdepth 2</code></td>
+                </tr>
+
+                <tr>
+                    <td><code>-mindepth</code></td>
+                    <td>Određuje minimalnu dubinu pretrage (GNU find).</td>
+                    <td><code>find . -mindepth 2</code></td>
+                </tr>
+
+                <tr>
+                    <td><code>-size</code></td>
+                    <td>Pretraga prema veličini fajla.</td>
+                    <td><code>find . -size +1M</code></td>
+                </tr>
+
+                <tr>
+                    <td><code>-mtime</code></td>
+                    <td>Pretraga prema vremenu poslednje izmene u danima.</td>
+                    <td><code>find . -mtime -7</code></td>
+                </tr>
+
+                <tr>
+                    <td><code>-empty</code></td>
+                    <td>Pronalazi prazne fajlove i direktorijume.</td>
+                    <td><code>find . -empty</code></td>
+                </tr>
+
+                <tr>
+                    <td><code>-delete</code></td>
+                    <td>Briše pronađene fajlove ili direktorijume.</td>
+                    <td><code>find . -name "*.tmp" -delete</code></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    </div>
+
+</section>
+
+    <section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-number">04 / WILDCARDS</span>
+        <h2>Pretraga pomoću džoker znakova</h2>
+    </div>
+
+    <p>
+        Džoker znakovi omogućavaju pronalaženje fajlova čija imena
+        odgovaraju određenom obrascu. Koriste se uz opcije kao što
+        je <code>-name</code>.
+    </p>
+
+    <div class="wildcard-grid">
+
+        <article class="wildcard-card">
+            <span class="wildcard-symbol">*</span>
+            <h3>Zvezdica</h3>
+            <p>
+                Predstavlja nula ili više proizvoljnih znakova.
+            </p>
+            <code>find . -name "*.txt"</code>
+            <p class="wildcard-example">
+                Pronalazi sve fajlove koji se završavaju sa .txt.
+            </p>
+        </article>
+
+        <article class="wildcard-card">
+            <span class="wildcard-symbol">?</span>
+            <h3>Upitnik</h3>
+            <p>
+                Predstavlja tačno jedan proizvoljan znak.
+            </p>
+            <code>find . -name "file?.txt"</code>
+            <p class="wildcard-example">
+                Pronalazi file1.txt, fileA.txt i slična imena.
+            </p>
+        </article>
+
+        <article class="wildcard-card">
+            <span class="wildcard-symbol">[ ]</span>
+            <h3>Skup znakova</h3>
+            <p>
+                Predstavlja jedan znak iz navedenog skupa.
+            </p>
+            <code>find . -name "file[123].txt"</code>
+            <p class="wildcard-example">
+                Pronalazi file1.txt, file2.txt i file3.txt.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="info-box">
+        <strong>Zašto koristimo navodnike?</strong>
+        <p>
+            Obrasce kao što su "*.txt" stavljamo pod navodnike
+            kako bi ih obradila komanda find, umesto da ih
+            prethodno proširi komandni interpreter (shell).
+        </p>
+    </div>
+
+</section>
+
+<section class="content-section" id="uslovi">
+
+    <div class="section-heading">
+        <span class="section-number">05 / CONDITIONS</span>
+        <h2>Kombinovanje uslova</h2>
+    </div>
+
+    <p>
+        Komanda find omogućava kombinovanje više kriterijuma
+        kako bi se pretraga dodatno precizirala. Uslovi se mogu
+        povezivati logičkim operatorima.
+    </p>
+
+    <div class="condition-grid">
+
+        <article class="condition-card">
+            <span class="condition-symbol">AND</span>
+            <h3>Logičko I</h3>
+            <p>
+                Oba uslova moraju biti ispunjena. Podrazumevano
+                se susedni uslovi povezuju logičkim operatorom I.
+            </p>
+            <pre><code>find . -type f -name "*.txt"</code></pre>
+        </article>
+
+        <article class="condition-card">
+            <span class="condition-symbol">OR</span>
+            <h3>Logičko ILI</h3>
+            <p>
+                Dovoljan je jedan ispunjen uslov. Za povezivanje
+                se koristi operator -o.
+            </p>
+            <pre><code>find . -name "*.jpg" -o -name "*.png"</code></pre>
+        </article>
+
+        <article class="condition-card">
+            <span class="condition-symbol">NOT</span>
+            <h3>Logičko NE</h3>
+            <p>
+                Izuzima rezultate koji ispunjavaju navedeni uslov.
+                Koristi se uz uzvičnik.
+            </p>
+            <pre><code>find . -type f ! -name "*.txt"</code></pre>
+        </article>
+
+    </div>
+
+    <div class="info-box">
+        <strong>Važno: redosled uslova</strong>
+        <p>
+            Kada se kombinuju operatori ILI i I, preporučuje se
+            korišćenje zagrada radi jasnog definisanja redosleda
+            evaluacije. Zagrade se u shell-u pišu kao
+            <code>\(</code> i <code>\)</code>.
+        </p>
+
+        <pre><code>find . -type f \( -name "*.jpg" -o -name "*.png" \)</code></pre>
+    </div>
+
+</section>
+
+<section class="content-section">
+
+    <div class="section-heading">
+        <span class="section-number">06 / COMMON MISTAKES</span>
+        <h2>Najčešće greške</h2>
+    </div>
+
+    <p>
+        Prilikom korišćenja komande find mogu se javiti greške
+        koje dovode do pogrešnih rezultata ili neuspešne pretrage.
+        Neke od najčešćih su:
+    </p>
+
+    <div class="mistake-list">
+
+        <article class="mistake-card">
+            <span class="mistake-label">GREŠKA 01</span>
+            <h3>Izostavljanje navodnika</h3>
+            <p>
+                Džoker znak može biti obrađen od strane shell-a
+                pre nego što komanda find dobije obrazac.
+            </p>
+            <div class="mistake-example">
+                <p class="wrong-label">POGREŠNO</p>
+                <pre><code>find . -name *.txt</code></pre>
+
+                <p class="correct-label">ISPRAVNO</p>
+                <pre><code>find . -name "*.txt"</code></pre>
+            </div>
+        </article>
+
+        <article class="mistake-card">
+            <span class="mistake-label">GREŠKA 02</span>
+            <h3>Pogrešna upotreba putanje</h3>
+            <p>
+                Ako se navede nepostojeća putanja, find neće
+                moći da izvrši pretragu na željenoj lokaciji.
+            </p>
+            <div class="mistake-example">
+                <p class="wrong-label">PRIMER NEPOSTOJEĆE PUTANJE</p>
+                <pre><code>find /nepostojeci_folder -name "*.txt"</code></pre>
+            </div>
+        </article>
+
+        <article class="mistake-card">
+            <span class="mistake-label">GREŠKA 03</span>
+            <h3>Zanemarivanje velikih i malih slova</h3>
+            <p>
+                Opcija -name razlikuje velika i mala slova.
+                Za pretragu bez te razlike koristi se -iname.
+            </p>
+            <div class="mistake-example">
+                <p class="wrong-label">RAZLIČITO PONAŠANJE</p>
+                <pre><code>find . -name "*.pdf"
+find . -iname "*.pdf"</code></pre>
+            </div>
+        </article>
+
+        <article class="mistake-card">
+            <span class="mistake-label">GREŠKA 04</span>
+            <h3>Nedovoljno pažljivo korišćenje -delete</h3>
+            <p>
+                Opcija -delete trajno uklanja pronađene stavke.
+                Pre njenog korišćenja treba proveriti rezultate
+                pretrage bez brisanja.
+            </p>
+            <div class="mistake-example">
+                <p class="correct-label">PRVO PROVERI REZULTATE</p>
+                <pre><code>find . -name "*.tmp"</code></pre>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+    <section class="content-section">
+    <div class="section-heading">
+        <span class="section-number">07</span>
+        <div>
+            <p class="subtitle">RELATED COMMANDS</p>
+            <h2>Povezane komande</h2>
+        </div>
+    </div>
+
+    <p>
+        Pored komande <strong>find</strong>, u terminalu postoje i druge
+        komande koje mogu pomoći pri pronalaženju fajlova i informacija
+        o njima.
+    </p>
+
+    <div class="condition-grid">
+        <article class="condition-card">
+            <span class="condition-symbol">$</span>
+            <h3>locate</h3>
+            <p>Brzo pronalazi fajlove koristeći bazu podataka o njihovim lokacijama.</p>
+            <pre><code>locate dokument.pdf</code></pre>
+        </article>
+
+        <article class="condition-card">
+            <span class="condition-symbol">$</span>
+            <h3>which</h3>
+            <p>Pronalazi lokaciju izvršne komande koja se nalazi u PATH putanji.</p>
+            <pre><code>which python3</code></pre>
+        </article>
+
+        <article class="condition-card">
+            <span class="condition-symbol">$</span>
+            <h3>whereis</h3>
+            <p>Pronalazi lokaciju programa, njegovog izvornog koda i dokumentacije.</p>
+            <pre><code>whereis python3</code></pre>
+        </article>
+    </div>
+</section>
+
+    <section class="content-section">
+    <div class="section-heading">
+        <span class="section-number">08</span>
+        <div>
+            <p class="subtitle">FURTHER READING</p>
+            <h2>Zvanična dokumentacija</h2>
+        </div>
+    </div>
+
+    <p>
+        Za detaljnije informacije o sintaksi, opcijama i načinu korišćenja
+        komande find može se pogledati zvanična dokumentacija.
+    </p>
+
+    <div class="info-box">
+        <strong>GNU Findutils – Find</strong>
+        <p>
+            Dokumentacija sadrži detaljan opis komande, dostupnih opcija
+            i konkretnih primera upotrebe.
+        </p>
+        <a href="https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+           target="_blank" rel="noopener noreferrer">
+            Otvori zvaničnu dokumentaciju →
+        </a>
+    </div>
+</section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="index.html" class="logo">fi<span>nd</span></a>
+            <p>Nauči da pretražuješ fajlove jednostavno i efikasno.</p>
+            <p class="copyright">
+                © 2026 find.dev | Studentski projekat iz Uvoda u informatiku
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
